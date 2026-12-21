@@ -248,7 +248,7 @@ nav ul li a:hover {
   top: 0;
   right: 0;
   bottom: 0;
-  width: 50%;
+  width: 45%;
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
@@ -260,21 +260,26 @@ nav ul li a:hover {
 .hero-img::before { content: none; }
 
 /* halo en el hero */
+/* Resplandor amplio: dos manchas solapadas, no un círculo */
 .hero::before {
   content: "";
   position: absolute;
   z-index: 0;
-  right: 4%;
-  bottom: 6%;
-  width: 55%;
-  height: 85%;
-  background: radial-gradient(
-    closest-side,
-    rgba(110, 210, 165, 0.8) 0%,
-    rgba(66, 126, 101, 0.45) 50%,
-    rgba(66, 126, 101, 0) 100%
-  );
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 40%;
+  background:
+    radial-gradient(ellipse 45% 55% at 68% 35%, rgba(20, 184, 166, 0.55), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 72% 78%, rgba(20, 184, 166, 0.35), transparent 70%);
   pointer-events: none;
+}
+
+/* Brillo pegado a la silueta */
+.hero-img {
+  filter:
+    drop-shadow(0 0 20px rgba(45, 212, 191, 0.55))
+    drop-shadow(0 0 70px rgba(20, 184, 166, 0.4));
 }
 
 .hero-img::after {
@@ -319,6 +324,20 @@ nav ul li a:hover {
 @media (max-width: 768px) {
   .hero-texto {
     max-width: 100%;
+  }
+}
+@media (max-width: 768px) {
+  .hero::before {
+    right: -10%;
+    bottom: 0;
+    width: 120%;
+    height: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgba(110, 210, 165, 0.8) 0%,
+      rgba(66, 126, 101, 0.45) 50%,
+      rgba(66, 126, 101, 0) 100%
+    );
   }
 }
 
@@ -1195,4 +1214,33 @@ main a:not([class]):hover {
 .servicios-enlaces a:visited,
 main a:not([class]):visited {
   color: #a5b4fc;
+}
+
+#te-suena .skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+#te-suena .skill-card {
+  grid-column: auto;
+  width: auto;
+}
+
+@media (max-width: 768px) {
+  #te-suena .skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contact-form label.privacy-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.contact-form .privacy-notice input {
+  width: auto;
+  margin: 0;
+  flex-shrink: 0;
 }
